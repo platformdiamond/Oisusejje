@@ -1,0 +1,494 @@
+
+
+local CorrectKey = "speedson"  -- Change this key if u want nothing 
+
+-- Key System (Simple Popup)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+local KeyGui = Instance.new("ScreenGui")
+KeyGui.Name = "KeyCheck"
+KeyGui.ResetOnSpawn = false
+KeyGui.Parent = PlayerGui
+
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Size = UDim2.new(0, 300, 0, 150)
+KeyFrame.Position = UDim2.new(0.5, -150, 0.5, -75)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+KeyFrame.BorderSizePixel = 0
+KeyFrame.Parent = KeyGui
+
+local KeyCorner = Instance.new("UICorner")
+KeyCorner.CornerRadius = UDim.new(0, 12)
+KeyCorner.Parent = KeyFrame
+
+local KeyTitle = Instance.new("TextLabel")
+KeyTitle.Size = UDim2.new(1, 0, 0, 40)
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.Text = "ðŸ”‘ Enter Key for Crimson Hub"
+KeyTitle.TextColor3 = Color3.new(1, 1, 1)
+KeyTitle.TextSize = 16
+KeyTitle.Font = Enum.Font.GothamBold
+KeyTitle.Parent = KeyFrame
+
+local KeyInput = Instance.new("TextBox")
+KeyInput.Size = UDim2.new(0.8, 0, 0, 30)
+KeyInput.Position = UDim2.new(0.1, 0, 0.4, 0)
+KeyInput.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+KeyInput.BorderSizePixel = 0
+KeyInput.PlaceholderText = "Enter key here..."
+KeyInput.Text = ""
+KeyInput.TextColor3 = Color3.new(1, 1, 1)
+KeyInput.Font = Enum.Font.Gotham
+KeyInput.TextSize = 14
+KeyInput.Parent = KeyFrame
+
+local InputCorner = Instance.new("UICorner")
+InputCorner.CornerRadius = UDim.new(0, 6)
+InputCorner.Parent = KeyInput
+
+local SubmitButton = Instance.new("TextButton")
+SubmitButton.Size = UDim2.new(0.8, 0, 0, 30)
+SubmitButton.Position = UDim2.new(0.1, 0, 0.7, 0)
+SubmitButton.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+SubmitButton.BorderSizePixel = 0
+SubmitButton.Text = "Submit"
+SubmitButton.TextColor3 = Color3.new(1, 1, 1)
+SubmitButton.Font = Enum.Font.GothamBold
+SubmitButton.TextSize = 14
+SubmitButton.Parent = KeyFrame
+
+local SubmitCorner = Instance.new("UICorner")
+SubmitCorner.CornerRadius = UDim.new(0, 6)
+SubmitCorner.Parent = SubmitButton
+
+SubmitButton.MouseButton1Click:Connect(function()
+    if KeyInput.Text == CorrectKey then
+        KeyGui:Destroy()
+        -- Load Original Script (Exact Copy of Yours, Universal)
+        local Players = game:GetService("Players")
+        local RunService = game:GetService("RunService")
+        local UserInputService = game:GetService("UserInputService")
+        local TweenService = game:GetService("TweenService")
+
+        local player = Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+        local humanoid = character:WaitForChild("Humanoid")
+
+        -- Settings
+        local settings = {
+            walkSpeed = 16,
+            jumpPower = 50,
+            infJump = false,
+            fly = false,
+            flySpeed = 50,
+            noclip = false,
+            enabled = true
+        }
+
+        -- Update character on respawn
+        player.CharacterAdded:Connect(function(char)
+            character = char
+            humanoid = char:WaitForChild("Humanoid")
+            wait(0.1)
+            if settings.enabled then
+                humanoid.WalkSpeed = settings.walkSpeed
+                humanoid.JumpPower = settings.jumpPower
+            end
+        end)
+
+        -- Create GUI
+        local ScreenGui = Instance.new("ScreenGui")
+        ScreenGui.Name = "MovementGUI"
+        ScreenGui.ResetOnSpawn = false
+        ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+        -- Check if GUI already exists
+        if player.PlayerGui:FindFirstChild("MovementGUI") then
+            player.PlayerGui.MovementGUI:Destroy()
+        end
+
+        ScreenGui.Parent = player.PlayerGui
+
+        -- Main Frame
+        local MainFrame = Instance.new("Frame")
+        MainFrame.Name = "MainFrame"
+        MainFrame.Size = UDim2.new(0, 400, 0, 500)
+        MainFrame.Position = UDim2.new(0.5, -200, 0.5, -250)
+        MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+        MainFrame.BorderSizePixel = 0
+        MainFrame.Active = true
+        MainFrame.Draggable = true
+        MainFrame.Parent = ScreenGui
+
+        -- Add corner
+        local Corner = Instance.new("UICorner")
+        Corner.CornerRadius = UDim.new(0, 12)
+        Corner.Parent = MainFrame
+
+        -- Title Bar
+        local TitleBar = Instance.new("Frame")
+        TitleBar.Size = UDim2.new(1, 0, 0, 40)
+        TitleBar.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+        TitleBar.BorderSizePixel = 0
+        TitleBar.Parent = MainFrame
+
+        local TitleCorner = Instance.new("UICorner")
+        TitleCorner.CornerRadius = UDim.new(0, 12)
+        TitleCorner.Parent = TitleBar
+
+        local TitleCover = Instance.new("Frame")
+        TitleCover.Size = UDim2.new(1, 0, 0.5, 0)
+        TitleCover.Position = UDim2.new(0, 0, 0.5, 0)
+        TitleCover.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+        TitleCover.BorderSizePixel = 0
+        TitleCover.Parent = TitleBar
+
+        local Title = Instance.new("TextLabel")
+        Title.Size = UDim2.new(1, -100, 1, 0)
+        Title.BackgroundTransparency = 1
+        Title.Text = "âš¡ Crimson hub  âš¡"
+        Title.TextColor3 = Color3.new(1, 1, 1)
+        Title.TextSize = 18
+        Title.Font = Enum.Font.GothamBold
+        Title.Parent = TitleBar
+
+        -- Close Button
+        local CloseButton = Instance.new("TextButton")
+        CloseButton.Size = UDim2.new(0, 30, 0, 30)
+        CloseButton.Position = UDim2.new(1, -35, 0, 5)
+        CloseButton.BackgroundColor3 = Color3.fromRGB(220, 53, 69)
+        CloseButton.Text = "X"
+        CloseButton.TextColor3 = Color3.new(1, 1, 1)
+        CloseButton.TextSize = 16
+        CloseButton.Font = Enum.Font.GothamBold
+        CloseButton.Parent = TitleBar
+
+        local CloseCorner = Instance.new("UICorner")
+        CloseCorner.CornerRadius = UDim.new(0, 6)
+        CloseCorner.Parent = CloseButton
+
+        CloseButton.MouseButton1Click:Connect(function()
+            MainFrame.Visible = not MainFrame.Visible
+        end)
+
+        -- Scroll Frame
+        local ScrollFrame = Instance.new("ScrollingFrame")
+        ScrollFrame.Size = UDim2.new(1, -20, 1, -60)
+        ScrollFrame.Position = UDim2.new(0, 10, 0, 50)
+        ScrollFrame.BackgroundTransparency = 1
+        ScrollFrame.ScrollBarThickness = 6
+        ScrollFrame.BorderSizePixel = 0
+        ScrollFrame.Parent = MainFrame
+
+        local Layout = Instance.new("UIListLayout")
+        Layout.Padding = UDim.new(0, 10)
+        Layout.SortOrder = Enum.SortOrder.LayoutOrder
+        Layout.Parent = ScrollFrame
+
+        -- Function to create sections
+        local function createSection(name)
+            local Section = Instance.new("TextLabel")
+            Section.Size = UDim2.new(1, -20, 0, 30)
+            Section.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+            Section.Text = name
+            Section.TextColor3 = Color3.new(1, 1, 1)
+            Section.TextSize = 16
+            Section.Font = Enum.Font.GothamBold
+            Section.Parent = ScrollFrame
+            
+            local SectionCorner = Instance.new("UICorner")
+            SectionCorner.CornerRadius = UDim.new(0, 6)
+            SectionCorner.Parent = Section
+            
+            return Section
+        end
+
+        -- Function to create sliders
+        local function createSlider(name, min, max, default, callback)
+            local SliderFrame = Instance.new("Frame")
+            SliderFrame.Size = UDim2.new(1, -20, 0, 60)
+            SliderFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+            SliderFrame.BorderSizePixel = 0
+            SliderFrame.Parent = ScrollFrame
+            
+            local SliderCorner = Instance.new("UICorner")
+            SliderCorner.CornerRadius = UDim.new(0, 8)
+            SliderCorner.Parent = SliderFrame
+            
+            local Label = Instance.new("TextLabel")
+            Label.Size = UDim2.new(0.7, 0, 0, 20)
+            Label.Position = UDim2.new(0, 10, 0, 5)
+            Label.BackgroundTransparency = 1
+            Label.Text = name
+            Label.TextColor3 = Color3.new(1, 1, 1)
+            Label.TextSize = 14
+            Label.Font = Enum.Font.Gotham
+            Label.TextXAlignment = Enum.TextXAlignment.Left
+            Label.Parent = SliderFrame
+            
+            local ValueLabel = Instance.new("TextLabel")
+            ValueLabel.Size = UDim2.new(0.3, -10, 0, 20)
+            ValueLabel.Position = UDim2.new(0.7, 0, 0, 5)
+            ValueLabel.BackgroundTransparency = 1
+            ValueLabel.Text = tostring(default)
+            ValueLabel.TextColor3 = Color3.fromRGB(138, 43, 226)
+            ValueLabel.TextSize = 14
+            ValueLabel.Font = Enum.Font.GothamBold
+            ValueLabel.TextXAlignment = Enum.TextXAlignment.Right
+            ValueLabel.Parent = SliderFrame
+            
+            local SliderBar = Instance.new("Frame")
+            SliderBar.Size = UDim2.new(1, -20, 0, 8)
+            SliderBar.Position = UDim2.new(0, 10, 1, -18)
+            SliderBar.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+            SliderBar.BorderSizePixel = 0
+            SliderBar.Parent = SliderFrame
+            
+            local BarCorner = Instance.new("UICorner")
+            BarCorner.CornerRadius = UDim.new(1, 0)
+            BarCorner.Parent = SliderBar
+            
+            local SliderFill = Instance.new("Frame")
+            SliderFill.Size = UDim2.new((default - min) / (max - min), 0, 1, 0)
+            SliderFill.BackgroundColor3 = Color3.fromRGB(138, 43, 226)
+            SliderFill.BorderSizePixel = 0
+            SliderFill.Parent = SliderBar
+            
+            local FillCorner = Instance.new("UICorner")
+            FillCorner.CornerRadius = UDim.new(1, 0)
+            FillCorner.Parent = SliderFill
+            
+            local SliderButton = Instance.new("TextButton")
+            SliderButton.Size = UDim2.new(1, 0, 1, 0)
+            SliderButton.BackgroundTransparency = 1
+            SliderButton.Text = ""
+            SliderButton.Parent = SliderBar
+            
+            local dragging = false
+            
+            SliderButton.MouseButton1Down:Connect(function()
+                dragging = true
+            end)
+            
+            UserInputService.InputEnded:Connect(function(input)
+                if input.UserInputType == Enum.UserInputType.MouseButton1 then
+                    dragging = false
+                end
+            end)
+            
+            SliderButton.MouseMoved:Connect(function(x, y)
+                if dragging then
+                    local pos = math.clamp((x - SliderBar.AbsolutePosition.X) / SliderBar.AbsoluteSize.X, 0, 1)
+                    local value = math.floor(min + (max - min) * pos)
+                    SliderFill.Size = UDim2.new(pos, 0, 1, 0)
+                    ValueLabel.Text = tostring(value)
+                    callback(value)
+                end
+            end)
+            
+            return SliderFrame
+        end
+
+        -- Function to create toggles
+        local function createToggle(name, default, callback)
+            local ToggleFrame = Instance.new("Frame")
+            ToggleFrame.Size = UDim2.new(1, -20, 0, 40)
+            ToggleFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+            ToggleFrame.BorderSizePixel = 0
+            ToggleFrame.Parent = ScrollFrame
+            
+            local ToggleCorner = Instance.new("UICorner")
+            ToggleCorner.CornerRadius = UDim.new(0, 8)
+            ToggleCorner.Parent = ToggleFrame
+            
+            local Label = Instance.new("TextLabel")
+            Label.Size = UDim2.new(0.7, 0, 1, 0)
+            Label.Position = UDim2.new(0, 10, 0, 0)
+            Label.BackgroundTransparency = 1
+            Label.Text = name
+            Label.TextColor3 = Color3.new(1, 1, 1)
+            Label.TextSize = 14
+            Label.Font = Enum.Font.Gotham
+            Label.TextXAlignment = Enum.TextXAlignment.Left
+            Label.Parent = ToggleFrame
+            
+            local ToggleButton = Instance.new("TextButton")
+            ToggleButton.Size = UDim2.new(0, 50, 0, 25)
+            ToggleButton.Position = UDim2.new(1, -60, 0.5, -12.5)
+            ToggleButton.BackgroundColor3 = default and Color3.fromRGB(138, 43, 226) or Color3.fromRGB(60, 60, 70)
+            ToggleButton.Text = ""
+            ToggleButton.Parent = ToggleFrame
+            
+            local ToggleBtnCorner = Instance.new("UICorner")
+            ToggleBtnCorner.CornerRadius = UDim.new(1, 0)
+            ToggleBtnCorner.Parent = ToggleButton
+            
+            local Circle = Instance.new("Frame")
+            Circle.Size = UDim2.new(0, 19, 0, 19)
+            Circle.Position = default and UDim2.new(1, -22, 0.5, -9.5) or UDim2.new(0, 3, 0.5, -9.5)
+            Circle.BackgroundColor3 = Color3.new(1, 1, 1)
+            Circle.BorderSizePixel = 0
+            Circle.Parent = ToggleButton
+            
+            local CircleCorner = Instance.new("UICorner")
+            CircleCorner.CornerRadius = UDim.new(1, 0)
+            CircleCorner.Parent = Circle
+            
+            local toggled = default
+            
+            ToggleButton.MouseButton1Click:Connect(function()
+                toggled = not toggled
+                callback(toggled)
+                
+                TweenService:Create(Circle, TweenInfo.new(0.2), {
+                    Position = toggled and UDim2.new(1, -22, 0.5, -9.5) or UDim2.new(0, 3, 0.5, -9.5)
+                }):Play()
+                
+                TweenService:Create(ToggleButton, TweenInfo.new(0.2), {
+                    BackgroundColor3 = toggled and Color3.fromRGB(138, 43, 226) or Color3.fromRGB(60, 60, 70)
+                }):Play()
+            end)
+            
+            return ToggleFrame
+        end
+
+        -- Create UI Elements (Exact from Your Original)
+        createSection("ðŸƒ Speed Controls")
+
+        createSlider("Walk Speed", 16, 500, 16, function(value)
+            settings.walkSpeed = value
+            if humanoid then humanoid.WalkSpeed = value end
+        end)
+
+        createSection("â¬†ï¸ Jump Controls")
+
+        createSlider("Jump Power", 50, 350, 50, function(value)
+            settings.jumpPower = value
+            if humanoid then humanoid.JumpPower = value end
+        end)
+
+        createToggle("Infinite Jump", false, function(value)
+            settings.infJump = value
+        end)
+
+        createSection("âœ¨ Extra Features")
+
+        createToggle("Fly Mode", false, function(value)
+            settings.fly = value
+        end)
+
+        createSlider("Fly Speed", 10, 200, 50, function(value)
+            settings.flySpeed = value
+        end)
+
+        createToggle("Noclip", false, function(value)
+            settings.noclip = value
+        end)
+
+        -- Update scroll canvas size
+        ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, Layout.AbsoluteContentSize.Y + 10)
+        Layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+            ScrollFrame.CanvasSize = UDim2.new(0, 0, 0, Layout.AbsoluteContentSize.Y + 10)
+        end)
+
+        -- Apply settings continuously
+        RunService.Heartbeat:Connect(function()
+            if character and humanoid then
+                if humanoid.WalkSpeed ~= settings.walkSpeed then
+                    humanoid.WalkSpeed = settings.walkSpeed
+                end
+                if humanoid.JumpPower ~= settings.jumpPower then
+                    humanoid.JumpPower = settings.jumpPower
+                end
+            end
+        end)
+
+        -- Infinite Jump
+        UserInputService.JumpRequest:Connect(function()
+            if settings.infJump and character and humanoid then
+                humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            end
+        end)
+
+        -- Fly Mode (Your Original Logic)
+        RunService.Heartbeat:Connect(function()
+            if settings.fly and character then
+                local rootPart = character:FindFirstChild("HumanoidRootPart")
+                if rootPart then
+                    local bodyVelocity = rootPart:FindFirstChild("FlyVelocity") or Instance.new("BodyVelocity")
+                    bodyVelocity.Name = "FlyVelocity"
+                    bodyVelocity.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+                    bodyVelocity.Parent = rootPart
+                    
+                    local camera = workspace.CurrentCamera
+                    local moveDirection = Vector3.new(0, 0, 0)
+                    
+                    if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+                        moveDirection = moveDirection + camera.CFrame.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+                        moveDirection = moveDirection - camera.CFrame.LookVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+                        moveDirection = moveDirection - camera.CFrame.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+                        moveDirection = moveDirection + camera.CFrame.RightVector
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+                        moveDirection = moveDirection + Vector3.new(0, 1, 0)
+                    end
+                    if UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) then
+                        moveDirection = moveDirection - Vector3.new(0, 1, 0)
+                    end
+                    
+                    if moveDirection.Magnitude > 0 then
+                        bodyVelocity.Velocity = moveDirection.Unit * settings.flySpeed
+                    else
+                        bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+                    end
+                end
+            else
+                if character then
+                    local rootPart = character:FindFirstChild("HumanoidRootPart")
+                    if rootPart then
+                        local bodyVelocity = rootPart:FindFirstChild("FlyVelocity")
+                        if bodyVelocity then bodyVelocity:Destroy() end
+                    end
+                end
+            end
+        end)
+
+        -- Noclip
+        RunService.Stepped:Connect(function()
+            if settings.noclip and character then
+                for _, part in pairs(character:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end)
+
+        -- Toggle GUI with Right Shift
+        UserInputService.InputBegan:Connect(function(input, gameProcessed)
+            if not gameProcessed and input.KeyCode == Enum.KeyCode.RightShift then
+                MainFrame.Visible = not MainFrame.Visible
+            end
+        end)
+
+        game.StarterGui:SetCore("SendNotification", {
+            Title = "Crimson Hub";
+            Text = "Loaded! (Key Accepted)";
+            Duration = 3;
+        })
+    else
+        -- Wrong Key Shake
+        KeyInput.Text = ""
+        KeyInput.PlaceholderText = "Wrong Key! Try Again."
+        local shake = TweenService:Create(KeyFrame, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut, 0, true), {Position = UDim2.new(0.5, -150 + math.random(-10,10), 0.5, -75 + math.random(-10,10))})
+        shake:Play()
+    end
+end)
